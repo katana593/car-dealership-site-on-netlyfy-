@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicles for sale</title>
+  <meta name="description" content="Used cars and vehicles for sale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" id="brand">
+        <img id="logo" alt="" hidden>
+        <span class="brand-name" id="brandName">Loading</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#inventory">Inventory</a>
+        <a href="#visit">Visit us</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1 id="heroTitle"></h1>
+      <p id="heroText"></p>
+      <span class="where" id="heroAddress"></span>
+      <a class="btn" id="heroEmail" href="#">Email us</a>
+    </div>
+  </section>
+
+  <main class="inventory" id="inventory">
+    <div class="wrap">
+      <h2 class="section-title">Current inventory</h2>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search make, model or year" aria-label="Search vehicles">
+        <select id="make" aria-label="Filter by make"><option value="">All makes</option></select>
+        <select id="sort" aria-label="Sort vehicles">
+          <option value="new">Newest listed</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="miles">Lowest mileage</option>
+        </select>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Visit the lot</h2>
+        <p id="visitAddress"></p>
+        <p id="visitHours"></p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p><a id="visitEmail" href="#"></a></p>
+        <p><a id="visitPhone" href="#" hidden></a></p>
+      </div>
+      <div>
+        <h2>About</h2>
+        <p id="visitAbout"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap" id="footer"></div></footer>
+
+  <dialog class="detail" id="detail" aria-label="Vehicle details">
+    <button class="btn ghost small close" id="closeDetail" type="button">Close</button>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

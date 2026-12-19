@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <form class="login" id="loginForm">
+    <h1>Owner login</h1>
+    <div class="field">
+      <label for="pw">Admin password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn" type="submit">Log in</button>
+    <a href="/">Back to the website</a>
+  </form>
+
+  <div id="app" hidden>
+    <div class="admin-top">
+      <div class="wrap">
+        <h1>Manage your site</h1>
+        <div>
+          <a class="btn ghost small" href="/" target="_blank" rel="noopener">View website</a>
+          <button class="btn ghost small" id="logout" type="button">Log out</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabV" aria-selected="true" type="button">Vehicles</button>
+        <button role="tab" id="tabB" aria-selected="false" type="button">Branding and contact</button>
+      </div>
+
+      <section id="paneV">
+        <div class="panel">
+          <h2 class="section-title" id="formTitle">Post a new vehicle</h2>
+          <form id="vForm">
+            <div class="form-grid">
+              <div class="field wide"><label for="f_title">Listing title</label><input id="f_title" placeholder="2018 Toyota Camry SE" required></div>
+              <div class="field"><label for="f_make">Make</label><input id="f_make" placeholder="Toyota"></div>
+              <div class="field"><label for="f_model">Model</label><input id="f_model" placeholder="Camry"></div>
+              <div class="field"><label for="f_year">Year</label><input id="f_year" type="number" min="1950" max="2100"></div>
+              <div class="field"><label for="f_price">Price (USD)</label><input id="f_price" type="number" min="0" step="1"></div>
+              <div class="field"><label for="f_mileage">Mileage</label><input id="f_mileage" type="number" min="0"></div>
+              <div class="field"><label for="f_transmission">Transmission</label>
+                <select id="f_transmission"><option value="">Not set</option><option>Automatic</option><option>Manual</option></select></div>
+              <div class="field"><label for="f_fuel">Fuel</label>
+                <select id="f_fuel"><option value="">Not set</option><option>Gasoline</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></div>
+              <div class="field"><label for="f_color">Color</label><input id="f_color"></div>
+              <div class="field"><label for="f_status">Status</label>
+                <select id="f_status"><option value="available">Available</option><option value="pending">Sale pending</option><option value="sold">Sold</option></select></div>
+              <div class="field wide"><label for="f_description">Description</label><textarea id="f_description" placeholder="Condition, features, service history"></textarea></div>
+              <div class="field wide">
+                <label for="f_files">Photos (the first photo is the cover)</label>
+                <input id="f_files" type="file" accept="image/*" multiple>
+                <div class="imgs" id="imgList"></div>
+              </div>
+              <label class="check wide"><input id="f_featured" type="checkbox"> Show a Featured badge</label>
+            </div>
+            <div class="actions">
+              <button class="btn" id="saveBtn" type="submit">Publish vehicle</button>
+              <button class="btn ghost" id="cancelEdit" type="button" hidden>Cancel editing</button>
+            </div>
+          </form>
+        </div>
+
+        <h2 class="section-title">Your vehicles</h2>
+        <div class="vlist" id="vlist"></div>
+      </section>
+
+      <section id="paneB" hidden>
+        <div class="panel">
+          <h2 class="section-title">Branding and contact</h2>
+          <form id="sForm">
+            <div class="form-grid">
+              <div class="field"><label for="s_name">Business name</label><input id="s_name" required></div>
+              <div class="field wide"><label for="s_tagline">Headline on the home page</label><input id="s_tagline"></div>
+              <div class="field wide"><label for="s_about">Short description</label><textarea id="s_about"></textarea></div>
+              <div class="field"><label for="s_email">Contact email</label><input id="s_email" type="email"></div>
+              <div class="field"><label for="s_phone">Phone (optional)</label><input id="s_phone" type="tel"></div>
+              <div class="field"><label for="s_address">Physical location</label><input id="s_address"></div>
+              <div class="field"><label for="s_hours">Opening hours (optional)</label><input id="s_hours" placeholder="Mon to Sat, 9am to 6pm"></div>
+              <div class="field"><label for="s_accent">Brand color</label><input id="s_accent" type="color"></div>
+              <div class="field wide">
+                <label for="s_logofile">Logo (optional)</label>
+                <input id="s_logofile" type="file" accept="image/*">
+                <div class="imgs" id="logoPreview"></div>
+              </div>
+            </div>
+            <div class="actions"><button class="btn" type="submit">Save changes</button></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
